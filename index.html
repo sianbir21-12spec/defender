@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Star Defender 100x</title>
-<style>*{box-sizing:border-box;margin:0;padding:0;user-select:none}html,body{width:100%;height:100%;background:#000;color:#fff;font:900px monospace;overflow:hidden;display:flex;align-items:center;justify-content:center}#box{width:11200px;height:13600px;background:#050510;display:flex;flex-direction:column;border:100px solid #2a2a55}#h,#s{width:100%;height:1200px;background:#12122a;display:flex;justify-content:space-between;align-items:center;padding:0 300px}#w{flex:1;position:relative;width:100%}canvas{display:block;width:11000px;height:11000px;background:#080818;image-rendering:pixelated}#o{position:absolute;inset:0;background:#050514;color:#4deeea;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:300px}#o b{font-size:1000px;color:#ffe700;margin-bottom:300px}</style>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Star Defender</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;user-select:none}html,body{width:100%;height:100%;background:#000;color:#fff;font:9px monospace;overflow:hidden;display:flex;align-items:center;justify-content:center}#box{width:112px;height:136px;background:#050510;display:flex;flex-direction:column;border:1px solid #2a2a55}#h,#s{width:100%;height:12px;background:#12122a;display:flex;justify-content:space-between;align-items:center;padding:0 3px}#w{flex:1;position:relative;width:100%}canvas{display:block;width:110px;height:110px;background:#080818;image-rendering:pixelated}#o{position:absolute;inset:0;background:#050514;color:#4deeea;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px}#o b{font-size:10px;color:#ffe700;margin-bottom:3px}</style>
 </head><body><div id="box">
 <div id="h"><span>P:<b id="sc">0</b></span><span>HP:<b id="hp">3</b></span><span>HI:<b id="hi">0</b></span></div>
-<div id="w"><canvas id="c" width="11000" height="11000"></canvas><div id="o"><b id="t">STAR DEFENDER</b><span id="m">4/6:Move 5/OK:Fire<br>Press OK</span></div></div>
+<div id="w"><canvas id="c" width="110" height="110"></canvas><div id="o"><b id="t">STAR DEFENDER</b><span id="m">4/6:Move 5/OK:Fire<br>Press OK</span></div></div>
 <div id="s"><span id="l">PAUSE</span><span>FIRE</span><span>EXIT</span></div>
 </div><script>
 const c=document.getElementById('c'),x=c.getContext('2d',{alpha:false}),o=document.getElementById('o'),t=document.getElementById('t'),m=document.getElementById('m'),sc=document.getElementById('sc'),hp=document.getElementById('hp'),hi=document.getElementById('hi'),l=document.getElementById('l');
-const W=11000,H=11000;let p={x:5100,y:10000,w:800,h:700},b=[],e=[],st=[],s=0,v=3,best=+localStorage.getItem('sd_hi')||0,g=0,k={},tap=0,fireTap=0,f=0,cd=0,tmr;
+const W=110,H=110;let p={x:51,y:100,w:8,h:7},b=[],e=[],st=[],s=0,v=3,best=+localStorage.getItem('sd_hi')||0,g=0,k={},tap=0,fireTap=0,f=0,cd=0,tmr;
 hi.textContent=best;
-function go(){b=[];e=[];s=0;v=3;f=0;cd=0;tap=0;fireTap=0;p.x=5100;sc.textContent=0;hp.textContent=3;g=1;o.style.display='none';l.textContent='PAUSE';st=Array.from({length:8},()=>({x:(Math.random()*W)|0,y:(Math.random()*H)|0,v:100}));clearInterval(tmr);tmr=setInterval(loop,33)}
+function go(){b=[];e=[];s=0;v=3;f=0;cd=0;tap=0;fireTap=0;p.x=51;sc.textContent=0;hp.textContent=3;g=1;o.style.display='none';l.textContent='PAUSE';st=Array.from({length:8},()=>({x:(Math.random()*W)|0,y:(Math.random()*H)|0,v:1}));clearInterval(tmr);tmr=setInterval(loop,33)}
 function pause(){if(g===1){g=2;clearInterval(tmr);t.textContent='PAUSED';m.textContent='OK:Resume';o.style.display='flex';l.textContent='PLAY'}else if(g===2){g=1;o.style.display='none';l.textContent='PAUSE';tmr=setInterval(loop,33)}}
 function over(){g=3;clearInterval(tmr);if(s>best){best=s;localStorage.setItem('sd_hi',best);hi.textContent=best}t.textContent='GAME OVER';m.innerHTML='Score:'+s+'<br>Press OK';o.style.display='flex';l.textContent='RETRY'}
 function loop(){if(g!==1)return;f++;if(cd>0)cd--;
 for(let i=0;i<st.length;i++){st[i].y+=st[i].v;if(st[i].y>=H){st[i].y=0;st[i].x=(Math.random()*W)|0}}
-let mv=0;if(k.ArrowLeft||k['4'])mv-=400;if(k.ArrowRight||k['6'])mv+=400;if(!mv&&tap){mv=tap;tap=0}
-p.x=Math.max(100,Math.min(W-p.w-100,p.x+mv));
-if((k.Enter||k['5']||k.ArrowUp||k['2']||fireTap)&&cd<=0){b.push({x:p.x+300,y:p.y-400});cd=500;fireTap=0}
-for(let i=b.length;i--;){b[i].y-=600;if(b[i].y<-400)b.splice(i,1)}
-if(f%Math.max(1200,2600-(s/4000|0))===0)e.push({x:200+(Math.random()*(W-1100)|0),y:-600,vy:100+((s/18000)|0)});
+let mv=0;if(k.ArrowLeft||k['4'])mv-=4;if(k.ArrowRight||k['6'])mv+=4;if(!mv&&tap){mv=tap;tap=0}
+p.x=Math.max(1,Math.min(W-p.w-1,p.x+mv));
+if((k.Enter||k['5']||k.ArrowUp||k['2']||fireTap)&&cd<=0){b.push({x:p.x+3,y:p.y-4});cd=5;fireTap=0}
+for(let i=b.length;i--;){b[i].y-=6;if(b[i].y<-4)b.splice(i,1)}
+if(f%Math.max(12,26-(s/40|0))===0)e.push({x:2+(Math.random()*(W-11)|0),y:-6,vy:1+((s/180)|0)});
 for(let i=e.length;i--;){let a=e[i],hit=0;a.y+=a.vy;
-for(let j=b.length;j--;)if(b[j].x<a.x+700&&b[j].x+200>a.x&&b[j].y<a.y+600&&b[j].y+400>a.y){b.splice(j,1);e.splice(i,1);s+=1000;sc.textContent=s;hit=1;break}
-if(!hit&&(a.y>H||(a.x<p.x+p.w&&a.x+700>p.x&&a.y<p.y+p.h&&a.y+600>p.y))){e.splice(i,1);hp.textContent=--v;if(v<=0)return over()}}
-x.fillStyle='#080818';x.fillRect(0,0,W,H);x.fillStyle='#445';for(let i=0;i<st.length;i++)x.fillRect(st[i].x,st[i].y,100,100);
-const px=p.x|0;x.fillStyle='#4deeea';x.fillRect(px+300,p.y,200,200);x.fillRect(px+100,p.y+200,600,300);x.fillRect(px,p.y+500,800,200);
-x.fillStyle='#ffe700';for(let i=0;i<b.length;i++)x.fillRect(b[i].x|0,b[i].y|0,200,400);
-x.fillStyle='#ff2a6d';for(let i=0;i<e.length;i++){let a=e[i],ex=a.x|0,ey=a.y|0;x.fillRect(ex,ey,700,400);x.fillRect(ex+100,ey+400,200,200);x.fillRect(ex+400,ey+400,200,200)}
+for(let j=b.length;j--;)if(b[j].x<a.x+7&&b[j].x+2>a.x&&b[j].y<a.y+6&&b[j].y+4>a.y){b.splice(j,1);e.splice(i,1);s+=10;sc.textContent=s;hit=1;break}
+if(!hit&&(a.y>H||(a.x<p.x+p.w&&a.x+7>p.x&&a.y<p.y+p.h&&a.y+6>p.y))){e.splice(i,1);hp.textContent=--v;if(v<=0)return over()}}
+x.fillStyle='#080818';x.fillRect(0,0,W,H);x.fillStyle='#445';for(let i=0;i<st.length;i++)x.fillRect(st[i].x,st[i].y,1,1);
+const px=p.x|0;x.fillStyle='#4deeea';x.fillRect(px+3,p.y,2,2);x.fillRect(px+1,p.y+2,6,3);x.fillRect(px,p.y+5,8,2);
+x.fillStyle='#ffe700';for(let i=0;i<b.length;i++)x.fillRect(b[i].x|0,b[i].y|0,2,4);
+x.fillStyle='#ff2a6d';for(let i=0;i<e.length;i++){let a=e[i],ex=a.x|0,ey=a.y|0;x.fillRect(ex,ey,7,4);x.fillRect(ex+1,ey+4,2,2);x.fillRect(ex+4,ey+4,2,2)}
 }
-onkeydown=e=>{const key=e.key;k[key]=1;if(key==='ArrowLeft'||key==='4')tap=-400;else if(key==='ArrowRight'||key==='6')tap=400;else if(key==='Enter'||key==='5'||key==='ArrowUp'||key==='2'){if(g===2)pause();else if(g!==1)go();else fireTap=1}else if(key==='SoftLeft'||key==='Escape'||key==='1')g===3?go():pause()};
+onkeydown=e=>{const key=e.key;k[key]=1;if(key==='ArrowLeft'||key==='4')tap=-4;else if(key==='ArrowRight'||key==='6')tap=4;else if(key==='Enter'||key==='5'||key==='ArrowUp'||key==='2'){if(g===2)pause();else if(g!==1)go();else fireTap=1}else if(key==='SoftLeft'||key==='Escape'||key==='1')g===3?go():pause()};
 onkeyup=e=>k[e.key]=0;
 </script></body></html>
